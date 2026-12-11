@@ -138,6 +138,10 @@ ul.ls.no li::before{background:none;border:2px solid #d23b3b;border-radius:2px;w
 .icard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--card);transition:transform .15s,border-color .15s}
 .icard:hover{transform:translateY(-3px);border-color:var(--leaf)}.icard:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .ith{display:block;position:relative;aspect-ratio:4/3;color:#fff;background:var(--deep)}.ith svg{position:absolute;inset:0;width:100%;height:100%}
+.ith.live{aspect-ratio:1/1.2;background:#000;overflow:hidden}
+.ith.live iframe{position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 300px);border:0;pointer-events:none;background:#000}
+.ith .pl,.ith .vw{z-index:2}
+.ith.live .vw{background:rgba(0,0,0,.6);padding:2px 10px;border-radius:99px;text-shadow:none}
 .ith .pl{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:99px}
 .ith .vw{position:absolute;left:12px;bottom:10px;font:700 17px Manrope;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .ibody{display:grid;gap:8px;padding:16px 18px 18px;align-content:start}.ides{color:var(--ink)}.iby{font-size:14px;font-weight:700;color:var(--leaf)}
@@ -354,7 +358,7 @@ function device(){return `<div><h1>${t("d_h")}</h1><p class="lead">${t("d_lead")
 function film(){return `<div><h1>${t("f_h")}</h1><p class="lead">${t("f_lead")}</p></div>
 <div class="g3">${t("tipG").map(g=>`<div class="tile"><h3>${g[0]}</h3><ul class="ls">${g[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
 <div>${ideas()}</div>`}
-function ideas(){return `<h2>${t("id_h")}</h2><p class="sub">${t("id_p")}</p><div class="ideas">${t("ideas").map((d,i)=>{const c=C[i];return `<button type="button" class="icard" data-idea="${i}"><span class="ith">${thumbC(i)}<span class="pl">${c.p}</span><span class="vw">▶ ${fmt(c.v)}</span></span><span class="ibody"><span class="itag">${d[0]}</span><h3>${d[1]}</h3><span class="ides">${d[2]}</span><span class="iby">${c.h} · ${t("watchV")} →</span></span></button>`}).join("")}</div><p class="note" style="margin-top:8px">${t("sampleData")}</p>`}
+function ideas(){return `<h2>${t("id_h")}</h2><p class="sub">${t("id_p")}</p><div class="ideas">${t("ideas").map((d,i)=>{const c=C[i];return `<div class="icard" role="button" tabindex="0" data-idea="${i}" aria-label="${esc(d[1])}, ${esc(c.h)}"><span class="ith${EMBED?" live":""}">${EMBED?`<iframe src="https://www.instagram.com/p/${c.id}/embed/" title="${esc(c.h)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>`:thumbC(i)}<span class="pl">${c.p}</span><span class="vw">▶ ${fmt(c.v)}</span></span><span class="ibody"><span class="itag">${d[0]}</span><h3>${d[1]}</h3><span class="ides">${d[2]}</span><span class="iby">${c.h} · ${t("watchV")} →</span></span></div>`}).join("")}</div><p class="note" style="margin-top:8px">${t("sampleData")}</p>`}
 const MD=document.createElement("div");document.body.appendChild(MD);let OPEN=-1;
 function modal(){if(OPEN<0){MD.innerHTML="";document.body.style.overflow="";return}const i=OPEN,c=C[i],d=t("ideas")[i],N=C.length;document.body.style.overflow="hidden";
 const rt=c.v/c.fo,m=[[fmt(c.v),t("views")],[fmt(c.l),t("likes")],[fmt(c.c),t("comments")],[fmt(c.s),t("shares")],[er(c),t("er")],[new Intl.NumberFormat(loc(),{maximumFractionDigits:rt<10?1:0}).format(rt)+"×",t("ratio")]];
@@ -368,7 +372,7 @@ ${c.u?`<a class="btn" style="text-align:center;text-decoration:none" href="${c.u
 <div class="mnav"><button class="btn ghost" data-mv="-1" aria-label="${t("prevI")}">←</button><span class="note">${i+1} / ${N}</span><button class="btn ghost" data-mv="1" aria-label="${t("nextI")}">→</button></div>
 <p class="note">${t("sampleData")}</p></div></div></div>`;const x=MD.querySelector(".mx");if(x)x.focus({preventScroll:true})}
 MD.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]");if(mv){OPEN=(OPEN+ +mv.dataset.mv+C.length)%C.length;modal();return}const x=e.target.closest("[data-x]");if(x&&(e.target===x||x.classList.contains("mx"))){OPEN=-1;modal()}});
-document.addEventListener("keydown",e=>{if(OPEN<0)return;if(e.key==="Escape"){OPEN=-1;modal()}if(e.key==="ArrowRight"){OPEN=(OPEN+1)%C.length;modal()}if(e.key==="ArrowLeft"){OPEN=(OPEN-1+C.length)%C.length;modal()}});
+document.addEventListener("keydown",e=>{const k=e.target.closest&&e.target.closest("[data-idea]");if(OPEN<0&&k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();OPEN=+k.dataset.idea;modal();return}if(OPEN<0)return;if(e.key==="Escape"){OPEN=-1;modal()}if(e.key==="ArrowRight"){OPEN=(OPEN+1)%C.length;modal()}if(e.key==="ArrowLeft"){OPEN=(OPEN-1+C.length)%C.length;modal()}});
 let AC=null;const NT=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99];
 function play(n,el){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const f=NT[(n*2+Math.floor(Math.random()*3))%NT.length],o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter(),now=AC.currentTime;o.type="triangle";o.frequency.value=f;lp.type="lowpass";lp.frequency.value=1800;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.25,now+.02);g.gain.exponentialRampToValueAtTime(.001,now+1.6);o.connect(lp).connect(g).connect(AC.destination);o.start(now);o.stop(now+1.7)}catch(x){}
 el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),180);const fig=document.getElementById("pfig");if(fig){const b=document.createElement("span"),r=el.getBoundingClientRect(),fr=fig.getBoundingClientRect();b.className="bub";b.textContent="♪";b.style.left=(r.left-fr.left+r.width/2-8)+"px";b.style.top=(r.top-fr.top)+"px";fig.appendChild(b);setTimeout(()=>b.remove(),1300)}}
