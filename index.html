@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Программа для авторов Biotron от Playtronica: бесплатный девайс, идеи для видео из реальных роликов, гонорар за видео.">
+<meta property="og:title" content="Biotron Creators by Playtronica">
+<meta property="og:description" content="Твое растение умеет играть музыку. Получи Biotron и сними три видео.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d4ff3a'/%3E%3C/svg%3E">
+<title>Biotron Creators by Playtronica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday, friendly product onboarding
+   IDEA a plant wired to a small white box, its signal becoming notes
+   PICTURE large illustrated plant + Biotron with live signal wave
+   COLOUR white ground, deep chlorophyll green field, lime signal accent
+   TYPE Unbounded + Manrope
+   LAYOUT auth: green band with picture left, sign-up card right; app: step rail left, content right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07140d);--ink:light-dark(#0b1a12,#e7f4ea);--muted:light-dark(#4b5d52,#a3b9ab);--leaf:light-dark(#15803d,#3ad07c);--deep:light-dark(#0b4a2a,#0c2e1c);--lime:#d4ff3a;--panel:light-dark(#f1f7f2,#0e2218);--line:light-dark(#d3e4d8,#22402f);--card:light-dark(#ffffff,#0b1b13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}a{color:var(--leaf)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:16px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--leaf);display:inline-grid;place-items:center}
+.logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 13px Manrope;padding:6px 12px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{font-size:14px;color:var(--muted)}
+.btn{font:700 16px Manrope;border:0;border-radius:12px;padding:13px 20px;background:var(--leaf);color:#fff;cursor:pointer;min-height:46px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,.lnk:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;border:0;color:var(--leaf);font:600 15px Manrope;cursor:pointer;padding:6px 0;text-decoration:underline}
+.hero{background:var(--deep);color:#eafbe9;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,56px)}
+.hero h1{color:#fff;max-width:13ch}
+.hero .lead{font-size:17px;max-width:52ch;margin-top:14px;color:#cfe9d6}
+.fig{position:relative;min-height:330px;margin-top:20px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px;font-size:13px;color:#cfe9d6}
+.path b{display:block;font:700 22px Unbounded;color:var(--lime)}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.hero .card{box-shadow:0 2px 0 rgba(0,0,0,.08)}
+form .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,select{font:16px Manrope;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--leaf)}
+.stack{display:grid;gap:14px}
+.note{font-size:13px;color:var(--muted)}
+.err{color:#d23b3b;font-size:14px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:28px 64px;max-width:1340px;margin:0 auto}
+.rail{position:sticky;top:16px;align-self:start;display:grid;gap:4px}
+.rail .hi{font:700 18px Unbounded;margin-bottom:10px}
+.st{display:flex;gap:12px;align-items:center;border:0;background:none;color:var(--ink);font:600 15px Manrope;text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px}
+.st span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.st.on{background:var(--panel)}.st.on span{border-color:var(--leaf);color:var(--leaf)}
+.st.done span{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.st:disabled{opacity:.45;cursor:not-allowed}
+.prog{height:6px;border-radius:9px;background:var(--line);margin:10px 12px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--leaf)}
+.main{display:grid;gap:28px;align-content:start}
+.main .lead{font-size:18px;color:var(--muted);max-width:62ch;margin-top:10px}
+.g3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+.tile{background:var(--panel);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.tile .n{font:700 28px Unbounded;color:var(--leaf)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
+ul.ls{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.ls li{display:flex;gap:10px}ul.ls li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--leaf);margin-top:8px}
+ul.ls.no li::before{background:none;border:2px solid #d23b3b;border-radius:2px;width:9px;height:9px}
+.vids{display:grid;gap:0;border-top:1px solid var(--line)}
+.vid{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.vid .num{font:700 34px Unbounded;color:var(--leaf);line-height:1}
+.dur{white-space:nowrap;font-weight:700;font-size:14px;background:var(--panel);padding:4px 10px;border-radius:99px}
+.reward{background:var(--deep);color:#eafbe9;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.reward h3{color:#fff;font-size:22px}.reward p{color:#cfe9d6;margin-top:8px}
+.coin{width:72px;height:72px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:700 30px Unbounded;color:var(--deep)}
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--lime);color:#0b2a17;font:700 15px Unbounded;display:grid;place-items:center}
+.devfig{min-height:300px;background:var(--panel);border-radius:18px}
+.ex{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.thumb{aspect-ratio:9/12;border-radius:14px;background:var(--deep);position:relative;overflow:hidden;display:block}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{font-size:12px;font-weight:700;background:var(--lime);color:#0b2a17;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.track div{border-top:5px solid var(--line);padding-top:10px;font-size:14px}.track div.ok{border-color:var(--leaf)}.track b{display:block;font-size:15px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;background:var(--panel)}
+.badge.rev{background:var(--lime);color:#0b2a17}
+.hook{margin-top:16px;color:var(--lime);font-weight:700;font-size:17px}
+.sub{font-size:17px;color:var(--muted);max-width:56ch;margin-top:10px}
+.proof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-block:clamp(36px,5vw,72px) 32px}
+.big{font:700 clamp(64px,10vw,124px)/.9 Unbounded;color:var(--leaf);letter-spacing:-.04em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{border-top:3px solid var(--ink);padding-top:10px}.kpi b{display:block;font:700 clamp(22px,3vw,34px)/1.1 Unbounded;white-space:nowrap}.kpi span{font-size:14px;color:var(--muted)}
+.wallhd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.case{flex:0 0 clamp(210px,22vw,250px);scroll-snap-align:start;display:grid;gap:10px;align-content:start}
+.vt{aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;display:block;color:#fff;text-decoration:none;background:var(--deep)}
+.vt svg{position:absolute;inset:0;width:100%;height:100%}
+.vt .pl{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:99px}
+.vt .vw{position:absolute;left:12px;bottom:12px;font:700 16px Manrope;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.vt .ln{position:absolute;right:10px;bottom:12px;font-size:13px;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:6px}
+.who{font-weight:700}.why{font-size:14px;color:var(--muted)}
+.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.mt b{display:block;font-size:16px;white-space:nowrap}.mt span{font-size:13px;color:var(--muted);line-height:1.2;display:block}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.stories{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));margin-top:18px}
+.story{background:var(--panel);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.ba{font:700 clamp(20px,2.4vw,26px)/1.15 Unbounded}.ba em{font-style:normal;color:var(--leaf)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tiers div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px;font-size:14px;color:#cfe9d6}.tiers b{display:block;color:var(--lime);font:700 18px Unbounded;margin-bottom:4px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:40px 64px}
+@media(max-width:860px){.proof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}.case{flex-basis:70%}.kpi b{font-size:20px}}
+.socrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,9em) 44px;gap:10px;align-items:end}
+.rm{width:44px;height:46px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--muted);font-size:20px;cursor:pointer}.rm:hover{color:#d23b3b;border-color:#d23b3b}
+.addsoc{justify-self:start}
+@media(max-width:600px){.socrow{grid-template-columns:minmax(0,1fr) 44px}.socrow label:nth-child(2),.socrow label:nth-child(3){grid-column:1/-1}.socrow .rm{grid-row:1;grid-column:2}}
+.by{font:600 13px Manrope;color:var(--muted);text-decoration:none;margin-left:4px}
+.lf{cursor:pointer;transition:transform .15s;transform-box:fill-box;transform-origin:center}.lf:hover,.lf.hit{transform:scale(1.07)}
+.bub{position:absolute;color:var(--lime);font:700 24px Unbounded;pointer-events:none;animation:up 1.3s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.dcol{background:var(--panel);border-radius:18px;padding:22px;display:grid;gap:14px;align-content:start}.dcol.never{background:none;border:1px solid var(--line)}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.idea{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.itag{justify-self:start;font-size:13px;font-weight:700;background:var(--panel);color:var(--leaf);padding:3px 10px;border-radius:99px}
+.whoweare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);background:var(--panel);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.faq{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}.faq p{margin-top:8px;color:var(--muted);max-width:70ch}
+@media(max-width:860px){.deal,.whoweare{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ideas{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none;opacity:0}}
+.icard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--card);transition:transform .15s,border-color .15s}
+.icard:hover{transform:translateY(-3px);border-color:var(--leaf)}.icard:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.ith{display:block;position:relative;aspect-ratio:4/3;color:#fff;background:var(--deep)}.ith svg{position:absolute;inset:0;width:100%;height:100%}
+.ith .pl{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:99px}
+.ith .vw{position:absolute;left:12px;bottom:10px;font:700 17px Manrope;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ibody{display:grid;gap:8px;padding:16px 18px 18px;align-content:start}.ides{color:var(--ink)}.iby{font-size:14px;font-weight:700;color:var(--leaf)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(4,14,9,.72);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.md{position:relative;background:var(--card);color:var(--ink);border-radius:22px;width:100%;max-width:900px;max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,32px);padding:clamp(16px,3vw,28px)}
+.mx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.mvid{display:grid;gap:12px;align-content:start}
+.emb{width:100%;min-height:560px;border:0;border-radius:14px;background:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;border-block:1px solid var(--line);padding-block:12px}.mgrid b{display:block;font:700 20px Unbounded;white-space:nowrap}.mgrid span{font-size:13px;color:var(--muted)}
+.mnav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:700px){.md{grid-template-columns:minmax(0,1fr)}.mvid .vt{max-height:52svh;aspect-ratio:9/16;justify-self:center;width:auto;height:52svh}}
+@media(prefers-reduced-motion:no-preference){.wave{animation:fl 2.4s linear infinite}}
+@keyframes fl{to{stroke-dashoffset:-60}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.rail{position:static;display:flex;overflow-x:auto;gap:6px}.rail .hi,.rail .prog{display:none}.st{white-space:nowrap}}
+@media(max-width:600px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.vid{grid-template-columns:40px minmax(0,1fr)}.vid .dur{grid-column:2}.reward{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}.slot{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const T={
+en:{brand:"Biotron Creators",proto:"Clickable prototype. Sign-up, shipping and uploads are simulated, nothing is sent.",
+a_h:"Make a plant play music. Film it.",a_lead:"Join the Biotron creator program by Playtronica. We send you the device, you film three videos of a plant making music, and every successful video is rewarded.",
+path:["Sign up","Read the brief","Get Biotron","Film 3 videos","Get rewarded"],
+reg:"Create your creator account",login:"Sign in",name:"Name",email:"Email",pass:"Password",plat:"Main platform",handle:"Profile link or @handle",
+create:"Create account",have:"Already registered? Sign in",noacc:"New here? Create an account",fill:"Please fill in all fields.",
+hi:"Hi, {n}",out:"Sign out",steps:["The brief","The device","Filming guide","Agreement","Your videos"],next:"Next",back:"Back",
+b_h:"What we want from your videos",b_lead:"Show people that a houseplant can be a musical instrument. Real plants, real sound, real reactions. Not an ad.",
+goals:[["Wonder","The first moment the plant makes a sound. Let the viewer hear it before you explain it."],["How it works","Electrodes on a leaf, USB-C into a computer, notes come out. Simple enough to repeat at home."],["Your music","Use Biotron in your own setup: synth, DAW, pedals, voice. Show what it adds to your sound."]],
+must:"Must have",mustL:["Biotron visible in frame at least once","Real sound from the plant, no fake overdubs","Mention @playtronica and link shop.playtronica.com in the description","Hashtags #biotron #plantmusic #playtronica","Vertical 9:16 for Reels, TikTok, Shorts or 16:9 for YouTube"],
+avoid:"Please avoid",avoidL:["Saying the plant talks or feels. Say it reacts to touch and to changes in its electrical signal","Music you have no rights to","Staged, fake reactions"],
+three:"The three videos",vids:[["First contact","30–60 s","Unboxing, connecting the plant, first notes, your honest reaction."],["Making a track","45–90 s","Build a short piece with the plant as one of the instruments."],["Your idea","any length","Free format: a live performance, a duet with a friend, a fruit bowl, a garden. Surprise us."]],
+when:"All three within 30 days of receiving Biotron, at least 5 days apart.",
+r_h:"You get rewarded for successful videos",r_p:"Biotron stays with you. On top of that, every video that follows the brief and is approved by our team earns a creator fee, agreed with you before we ship.",r_s:"Successful means: published publicly, follows the brief, stays online for at least 3 months.",
+d_h:"How Biotron works",d_lead:"Biotron reads tiny changes in a plant's electrical signal and turns them into MIDI notes. It behaves like any MIDI controller, with no noticeable latency.",
+box:"In your parcel",boxL:["Biotron","USB-C cable","2 contact cables","Electrode patches for leaves"],
+setup:"Set up in 5 minutes",setupL:["Plug both contact cables into Biotron.","Attach the electrodes to a leaf. Big, fresh, well watered leaves give the liveliest signal.","Connect Biotron to your computer with USB-C.","Open synth.playtronica.com in Chrome, allow MIDI access and choose Biotron.","Leave everything untouched while it starts up, then play: touch the plant or cover the light sensor."],
+daw:"Using a DAW",dawP:"Enable Biotron as a MIDI input and choose All channels for the first test. Plant and light outputs can go to separate channels later.",
+fix:"If something is off",fixL:["No notes: reconnect Biotron and don't touch the plant during startup.","Signal too calm: water the plant or try a fresher leaf.","More help: help.playtronica.com/plant-sound"],
+f_h:"How to film it",f_lead:"The magic is the sync between a touch and a sound. Everything below serves that moment.",
+tipG:[["Sound",["Record audio straight from the computer or interface, not the phone mic.","Keep the plant loud in the mix, voice quieter.","Show notes or a waveform on screen when the sound is subtle."]],["Picture",["Window light, plant in front, Biotron visible.","Close-up of a finger on the leaf as the note plays.","Shoot vertical and leave room for captions."]],["Story",["Hook in the first 2 seconds: start with the sound, not with hello.","One idea per video.","End with the result: a loop, a track, a reaction."]]],
+exH:"Examples that worked",samp:"sample",watch:"Watch",
+ex:[["Introducing the Biotron","Musical Miscellany · YouTube","Calm walkthrough: connections, calibration, playing online synths. Good model for video 1.","https://www.matrixsynth.com/2024/10/introducing-biotron-from-playtronica.html",0],["Monstera ambient jam","Instagram Reels · 38 s","Opens on the first note, reveals the setup at second 6. Short, loopable, sound first.","",1],["Plant and synth duet","TikTok · 52 s","Two hands, one plant, one synth. Builds a 4-bar loop on camera. Strong ending.","",1]],
+g_h:"Agreement and shipping",g_lead:"Confirm you will film the three videos and tell us where to send Biotron.",
+ship:"Shipping address",full:"Full name",phone:"Phone",country:"Country",city:"City",zip:"Postal code",street:"Street",house:"House number",apt:"Apartment (optional)",
+soc:"Your channel",link:"Main channel link",fol:"Followers",link2:"Second channel (optional)",
+plan:"Planned publishing dates",v:"Video",
+ag:["I will film and publish 3 videos within 30 days of receiving Biotron.","Playtronica may repost my videos with credit.","I have read the brief and the reward conditions."],
+sign:"Agree and request Biotron",needAll:"Please fill the required fields and tick all three boxes.",
+y_h:"Your videos",y_lead:"Track your parcel and send us a link when each video is live.",
+trk:[["Agreement signed","Today"],["Shipped","DHL · sample tracking"],["Delivered","Est. 3–5 days"],["Videos","0 of 3 in review"]],
+pend:"Waiting",rev:"In review",paste:"Paste the link to the published video",send:"Submit",locked:"Finish the agreement first to unlock this step."},
+ru:{brand:"Biotron Creators",proto:"Кликабельный прототип. Регистрация, доставка и загрузки имитируются, ничего не отправляется.",
+a_h:"Растение играет музыку. Сними это.",a_lead:"Программа для блогеров Biotron от Playtronica. Мы отправляем девайс, ты снимаешь три видео о том, как растение играет музыку, а за каждое успешное видео получаешь вознаграждение.",
+path:["Регистрация","Бриф","Получи Biotron","Сними 3 видео","Вознаграждение"],
+reg:"Создай аккаунт автора",login:"Вход",name:"Имя",email:"Email",pass:"Пароль",plat:"Основная платформа",handle:"Ссылка на профиль или @ник",
+create:"Создать аккаунт",have:"Уже есть аккаунт? Войти",noacc:"Впервые здесь? Создать аккаунт",fill:"Заполни все поля.",
+hi:"Привет, {n}",out:"Выйти",steps:["Бриф","Девайс","Как снимать","Соглашение","Твои видео"],next:"Далее",back:"Назад",
+b_h:"Что мы хотим от видео",b_lead:"Покажи, что комнатное растение может быть музыкальным инструментом. Настоящие растения, настоящий звук, настоящие эмоции. Не реклама.",
+goals:[["Удивление","Первый момент, когда растение звучит. Пусть зритель услышит это раньше, чем ты начнешь объяснять."],["Как это работает","Электроды на листе, USB-C в компьютер, и появляются ноты. Так просто, что хочется повторить дома."],["Твоя музыка","Используй Biotron в своем сетапе: синт, DAW, педали, голос. Покажи, что он добавляет к твоему звуку."]],
+must:"Обязательно",mustL:["Biotron в кадре хотя бы раз","Настоящий звук растения, без фейковых наложений","Упомяни @playtronica и дай ссылку на shop.playtronica.com в описании","Хэштеги #biotron #plantmusic #playtronica","Вертикально 9:16 для Reels, TikTok, Shorts или 16:9 для YouTube"],
+avoid:"Пожалуйста, не надо",avoidL:["Говорить, что растение разговаривает или чувствует. Говори, что оно реагирует на касание и изменения электрического сигнала","Музыку, на которую у тебя нет прав","Постановочных, фальшивых реакций"],
+three:"Три видео",vids:[["Знакомство","30–60 с","Распаковка, подключение растения, первые ноты, твоя честная реакция."],["Делаем трек","45–90 с","Собери короткую композицию, где растение один из инструментов."],["Твоя идея","любая длина","Свободный формат: живое выступление, дуэт с другом, миска фруктов, сад. Удиви нас."]],
+when:"Все три в течение 30 дней после получения Biotron, с интервалом минимум 5 дней.",
+r_h:"За успешные видео ты получаешь вознаграждение",r_p:"Biotron остается у тебя. Кроме того, за каждое видео, которое соответствует брифу и одобрено нашей командой, выплачивается гонорар. Сумму согласуем с тобой до отправки.",r_s:"Успешное видео: опубликовано публично, соответствует брифу, висит минимум 3 месяца.",
+d_h:"Как работает Biotron",d_lead:"Biotron считывает мельчайшие изменения электрического сигнала растения и превращает их в MIDI-ноты. Работает как любой MIDI-контроллер, без заметной задержки.",
+box:"В посылке",boxL:["Biotron","Кабель USB-C","2 контактных кабеля","Электроды-наклейки для листьев"],
+setup:"Настройка за 5 минут",setupL:["Подключи оба контактных кабеля к Biotron.","Закрепи электроды на листе. Большие, свежие, политые листья дают самый живой сигнал.","Подключи Biotron к компьютеру по USB-C.","Открой synth.playtronica.com в Chrome, разреши доступ к MIDI и выбери Biotron.","Не трогай ничего, пока он запускается, потом играй: касайся растения или закрывай датчик света."],
+daw:"Работа с DAW",dawP:"Включи Biotron как MIDI-вход и для первого теста выбери All channels. Растение и датчик света потом можно развести по разным каналам.",
+fix:"Если что-то не так",fixL:["Нет нот: переподключи Biotron и не трогай растение при запуске.","Сигнал слишком спокойный: полей растение или возьми свежий лист.","Помощь: help.playtronica.com/plant-sound"],
+f_h:"Как снимать",f_lead:"Вся магия в синхроне касания и звука. Все советы ниже работают на этот момент.",
+tipG:[["Звук",["Пиши звук напрямую с компьютера или интерфейса, а не на микрофон телефона.","Растение громко в миксе, голос тише.","Показывай ноты или волну на экране, если звук тонкий."]],["Картинка",["Свет из окна, растение на переднем плане, Biotron виден.","Крупный план пальца на листе в момент ноты.","Снимай вертикально и оставь место под субтитры."]],["История",["Крючок в первые 2 секунды: начни со звука, а не с приветствия.","Одна идея на видео.","Заканчивай результатом: луп, трек, реакция."]]],
+exH:"Примеры, которые сработали",samp:"пример",watch:"Смотреть",
+ex:[["Introducing the Biotron","Musical Miscellany · YouTube","Спокойный обзор: подключение, калибровка, игра на онлайн-синтах. Хороший ориентир для видео 1.","https://www.matrixsynth.com/2024/10/introducing-biotron-from-playtronica.html",0],["Эмбиент на монстере","Instagram Reels · 38 с","Начинается с первой ноты, сетап показан на 6-й секунде. Коротко, зациклено, звук в приоритете.","",1],["Дуэт растения и синта","TikTok · 52 с","Две руки, одно растение, один синт. Луп на 4 такта собирается прямо в кадре. Сильная концовка.","",1]],
+g_h:"Соглашение и доставка",g_lead:"Подтверди, что снимешь три видео, и укажи, куда отправить Biotron.",
+ship:"Адрес доставки",full:"Имя и фамилия",phone:"Телефон",country:"Страна",city:"Город",zip:"Индекс",street:"Улица",house:"Номер дома",apt:"Квартира (необязательно)",
+soc:"Твой канал",link:"Ссылка на основной канал",fol:"Подписчики",link2:"Второй канал (необязательно)",
+plan:"Планируемые даты публикации",v:"Видео",
+ag:["Я сниму и опубликую 3 видео в течение 30 дней после получения Biotron.","Playtronica может репостить мои видео с указанием авторства.","Я прочитал(а) бриф и условия вознаграждения."],
+sign:"Согласен, отправьте Biotron",needAll:"Заполни обязательные поля и отметь все три пункта.",
+y_h:"Твои видео",y_lead:"Следи за посылкой и присылай ссылку, когда каждое видео выйдет.",
+trk:[["Соглашение подписано","Сегодня"],["Отправлено","DHL · тестовый трекинг"],["Доставлено","Ожидается 3–5 дней"],["Видео","0 из 3 на проверке"]],
+pend:"Ожидаем",rev:"На проверке",paste:"Вставь ссылку на опубликованное видео",send:"Отправить",locked:"Сначала подпиши соглашение, чтобы открыть этот шаг."}};
+const C=[
+{h:"@emymelis",p:"Instagram",dt:"2024-08",fo:108e3,v:115e3,l:4045,c:136,s:69,id:"C-XxTZNOHL3"},
+{h:"@christian_brinkmann_",p:"Instagram",dt:"2024-12",fo:18.4e3,v:714e3,l:16600,c:251,s:2878,id:"DDuoEsZtFnA"},
+{h:"@y0ta1993",p:"Instagram",dt:"2025-12",fo:38.9e3,v:40.7e3,l:1422,c:21,s:335,id:"DS4jbqfj01h"},
+{h:"@christian_brinkmann_",p:"Instagram",dt:"2025-02",fo:18.4e3,v:25.2e3,l:770,c:36,s:129,id:"DGBZyCEN_uW"},
+{h:"@perspek.steven",p:"Instagram",dt:"2024-12",fo:84.3e3,v:19.3e3,l:476,c:14,s:40,id:"DENCHKAiMzN"},
+{h:"@__idra__",p:"Instagram",dt:"2024-09",fo:19.5e3,v:15.2e3,l:397,c:10,s:10,id:"DAiz8OxNNBP"},
+{h:"@chrispetra",p:"Instagram",dt:"2026-11",fo:38.2e3,v:8145,l:278,c:7,s:72,id:"Dfpy4BWhs0Z"},
+{h:"@chrislodymusic",p:"Instagram",dt:"2024-11",fo:2224,v:7180,l:126,c:6,s:16,id:"DB1rsdRNbyg"},
+{h:"@hideonakasako_music",p:"Instagram",dt:"2026-12",fo:7368,v:7211,l:144,c:5,s:65,id:"DgczL0PzMgj"}];
+C.forEach(c=>c.u="https://www.instagram.com/p/"+c.id+"/");
+const ASOF="2026-12-09",EMBED=/github\.io$/.test(location.hostname);
+const X={en:{pr:th=>`of creator videos get ${th}+ views`,pr_sub:"Across {n} videos filmed with Biotron by creators in our program. Plant music is new to most feeds, so the algorithm pushes it.",k1:"median views",k2:"total views",k3:"avg engagement",
+wall:"Real videos, real numbers",wallP:"Every video shows its result. Tap to watch.",views:"views",er:"engagement",nf:"new followers",why:"What worked",
+cT:["Monstera plays its first note","Plant + modular duet","Late night plant loop","Greenhouse DJ set","Cactus beat in 29 seconds","Full studio session with a fern","Lo-fi track from an ivy","Garden ambient walk"],
+cW:["No intro. Finger on a leaf, note, reaction. Setup revealed at second 8.","Built a 4-bar loop on camera, ending on the drop.","Shot at night with one lamp, plant loud in the mix.","Big account, but a slow start. Sound came in at second 5.","Shortest video, strongest hook: the beat starts in frame 1.","Long format, lower reach, but the most saves per view.","Showed the track growing layer by layer.","Calm ambient, weak hook. Good mood, low reach."],
+sampleData:"Sample data. Creators, videos and numbers here are placeholders to replace with real cases.",
+st_h:"Creators like you",st_p:"Small and mid accounts get the biggest jumps.",fo2:"followers",per:"views",nfv:"new followers from one video",
+stI:[0,4,2],stT:["Didn't explain anything. Just a leaf, a touch and the first note.","A 29 second beat with a cactus. The hook is in the first frame.","Filmed at night in her bedroom with one lamp and headphones."],
+tiers:[["Base","Creator fee for every approved video"],["50K+","Bonus when a video passes 50K views"],["250K+","Bigger bonus and a long-term partnership"]],
+cta_h:"Your plant could be next",cta_b:"Become a creator",proofB:th=>`of creator videos get ${th}+ views. See them in the filming guide.`},
+ru:{pr:th=>`видео авторов набирают ${th}+ просмотров`,pr_sub:"По {n} видео с Biotron от авторов программы. Музыка растений пока новинка для большинства лент, и алгоритмы ее подхватывают.",k1:"медиана просмотров",k2:"всего просмотров",k3:"средняя вовлеченность",
+wall:"Реальные видео, реальные цифры",wallP:"Под каждым видео его результат. Нажми, чтобы посмотреть.",views:"просмотров",er:"вовлеченность",nf:"новых подписчиков",why:"Что сработало",
+cT:["Монстера играет первую ноту","Дуэт растения и модуляра","Ночной луп с растением","DJ-сет в оранжерее","Бит на кактусе за 29 секунд","Студийная сессия с папоротником","Lo-fi трек из плюща","Эмбиент-прогулка по саду"],
+cW:["Без вступления. Палец на листе, нота, реакция. Сетап показан на 8-й секунде.","Луп на 4 такта собран в кадре, финал на дропе.","Снято ночью с одной лампой, растение громко в миксе.","Большой аккаунт, но медленный старт: звук только на 5-й секунде.","Самое короткое видео и самый сильный крючок: бит с первого кадра.","Длинный формат, охват ниже, зато больше всего сохранений на просмотр.","Трек растет слой за слоем прямо на глазах.","Спокойный эмбиент, слабый крючок. Атмосферно, но охват низкий."],
+sampleData:"Образец данных. Авторы, видео и цифры здесь условные, их нужно заменить реальными кейсами.",
+st_h:"Авторы как ты",st_p:"Самый большой рост у небольших и средних аккаунтов.",fo2:"подписчиков",per:"просмотров",nfv:"новых подписчиков с одного видео",
+stI:[0,4,2],stT:["Ничего не объяснял. Лист, касание и первая нота.","Бит на кактусе за 29 секунд. Крючок в первом кадре.","Сняла ночью в спальне: одна лампа и наушники."],
+tiers:[["База","Гонорар за каждое одобренное видео"],["50K+","Бонус, если видео набрало 50 000 просмотров"],["250K+","Бонус больше и долгосрочное партнерство"]],
+cta_h:"Следующим может быть твое растение",cta_b:"Стать автором",proofB:th=>`видео авторов набирают ${th}+ просмотров. Смотри их в разделе «Как снимать».`}};
+Object.assign(X.en,{socH:"Your social channels",socP:"Add every channel where you will post. More channels, more reach.",platL:"Platform",addSoc:"+ Add another channel",rmSoc:"Remove channel",totAud:"Total audience",chN:"channels"});
+Object.assign(X.ru,{socH:"Твои соцсети",socP:"Добавь все каналы, где будешь публиковать видео. Больше каналов, больше охват.",platL:"Платформа",addSoc:"+ Добавить еще соцсеть",rmSoc:"Удалить соцсеть",totAud:"Общая аудитория",chN:"каналов"});
+Object.assign(X.ru,{a_h:"Твое растение умеет играть музыку",a_lead:"Мы Playtronica, делаем Biotron. Пришлем его бесплатно: ты снимаешь три видео со своими идеями, о девайсе узнает больше людей, а у тебя появляется контент, которого еще ни у кого нет.",tapHint:"Коснись листа, чтобы услышать, как это звучит",path:["Заявка","Бриф и идеи","Biotron бесплатно","3 видео","Оплата и репост"],reg:"Заявка в программу",create:"Отправить заявку",login:"Вход по ссылке",have:"Уже участвуешь? Войти",noacc:"Еще не подавал заявку? Подать",handle:"Ссылка на канал или @ник",magic:"Пришлем ссылку для входа на почту. Пароль не нужен.",noPay:"Участие бесплатное. Мы никогда не попросим оплату, данные карты или пароли.",fill:"Укажи имя, email и канал.",
+dl_h:"Честно о том, зачем это нам",dl_p:"Biotron превращает сигналы растения в музыку. Он классный, но о нем мало кто знает. Реклама рассказывает о таких вещах плохо, а авторы показывают хорошо. Поэтому мы отправляем Biotron блогерам, которые снимут с ним что-то свое.",
+deal:[["Ты получаешь",["Biotron бесплатно, он остается у тебя","Контент, которого еще нет в твоей ленте","Гонорар за каждое видео по брифу","Лучшие видео выходят коллаб-постом с @playtronica (212 тыс. подписчиков)"]],["Мы просим",["3 видео за 30 дней","Настоящий звук растения, без подделок","Отметку @playtronica и ссылку на магазин","Свой взгляд, даже если что-то не понравилось"]],["Чего мы никогда не попросим",["Деньги, предоплату или оплату доставки","Данные карты или пароли от соцсетей","Купить подписчиков или накрутить просмотры","Эксклюзив: работай с кем хочешь"]]],
+id_h:"9 идей для видео",id_p:"Бери любую, меняй под свой стиль или придумай свою. Лучшее видео всегда то, которое похоже на тебя.",
+ideas:[["Батл","Растение против меня","Ты играешь мелодию, растение отвечает. Кто сыграл интереснее, решают комментарии."],["Голосование","Самое музыкальное растение","По очереди подключи кактус, базилик и монстеру. Пусть зрители выберут лучший голос."],["Питомцы","Кот играет на монстере","Кот трется о лист, и растение звучит. Питомцы и неожиданный звук хорошо работают вместе."],["Музыка","Трек за 24 часа","Пишешь трек, где растение один из инструментов, и показываешь весь путь в одном видео."],["Реакция","Дай потрогать маме","Покажи Biotron тем, кто ничего о нем не знает. Первая реакция на звук уже готовый крючок."],["ASMR","Поливаю и слушаю","Полив, касание листа, тихий эмбиент. Медленное видео, которое смотрят до конца."],["Стрим","Растение играет для чата","Зрители пишут в чат, когда касаться листа. Растение становится соавтором эфира."],["Фрукты","Оркестр из холодильника","Biotron слышит не только растения: банан, огурец, арбуз. Собери оркестр из того, что есть дома."],["Серия","Неделя с растением","Каждый день короткая запись: как звучит растение утром, вечером, после полива. Готовая рубрика."]],
+wall:"Видео других авторов",wallP:"Как это выглядит у тех, кто уже снял. Под каждым видео его результат, без приукрашиваний.",
+r_h:"Как мы платим",r_p:"Biotron остается у тебя в любом случае. За каждое видео по брифу платим гонорар, сумму фиксируем в соглашении до отправки. Если видео наберет больше, доплачиваем бонус.",
+ww_h:"Кто мы",ww_p:"Playtronica: команда музыкантов и инженеров из Эстонии. Мы делаем инструменты, которые превращают в звук все вокруг: фрукты, кожу, воду, растения. И нам нравится, когда с ними делают что-то, чего мы сами не придумали.",ww_l:["Наши девайсы продаются в музыкальных магазинах Европы, например в Thomann и Kirstein",'Сайт: <a href="https://playtronica.com" target="_blank" rel="noopener">playtronica.com</a>','Магазин: <a href="https://shop.playtronica.com/products/biotron" target="_blank" rel="noopener">shop.playtronica.com</a>','Instagram: <a href="https://instagram.com/playtronica" target="_blank" rel="noopener">@playtronica</a>, пиши в директ, если есть вопросы','Инструкция Biotron: <a href="https://help.playtronica.com/plant-sound" target="_blank" rel="noopener">help.playtronica.com</a>'],
+faq_h:"Вопросы, которые обычно задают",faq:[["Это платно?","Нет. Ни на каком этапе мы не попросим денег, даже за доставку. Если кто-то просит оплату от имени Playtronica, это не мы."],["Нужно уметь играть музыку?","Нет. Biotron работает с браузерным синтезатором, достаточно коснуться листа. Музыканты могут подключить свой DAW."],["Кому принадлежат видео?","Тебе. Мы просим только право репостить их с отметкой автора или выпустить коллаб-постом."],["А если видео наберет мало просмотров?","Biotron остается у тебя, гонорар за видео по брифу мы платим в любом случае. От охвата зависит только бонус."],["Сколько нужно подписчиков?","Жесткого порога нет. Нам важнее, чтобы контент был живой и твой."],["Зачем вам мой адрес и телефон?","Только для курьера. Мы спрашиваем их в самом конце, когда ты уже прочитал бриф и решил снимать."],["Можно передумать?","До отправки девайса да, просто напиши нам. После получения мы ждем три видео, как договорились."]],
+cta_h:"Попробуй снять то, чего еще не было",cta_b:"Подать заявку",proofB2:"готовых идей для видео ждут тебя в разделе «Как снимать». Бери любую или придумай свою."});
+Object.assign(X.en,{a_h:"Your plant can play music",a_lead:"We are Playtronica and we make Biotron. We send it to you for free: you film three videos with your own ideas, more people find out about the device, and you get content nobody else has yet.",tapHint:"Tap a leaf to hear how it sounds",path:["Apply","Brief and ideas","Free Biotron","3 videos","Fee and repost"],reg:"Apply to the program",create:"Send application",login:"Sign in with a link",have:"Already in? Sign in",noacc:"Not applied yet? Apply",handle:"Channel link or @handle",magic:"We email you a sign-in link. No password needed.",noPay:"Taking part is free. We will never ask for payment, card details or passwords.",fill:"Please add your name, email and channel.",
+dl_h:"Honestly, why we do this",dl_p:"Biotron turns a plant's signals into music. It's great, but few people know it exists. Ads explain things like this badly, creators show them well. So we send Biotron to creators who will make something of their own with it.",
+deal:[["You get",["Biotron for free, it stays with you","Content nobody in your feed has yet","A fee for every video that follows the brief","The best videos go out as a collab post with @playtronica (212K followers)"]],["We ask for",["3 videos within 30 days","Real plant sound, no fakes","A mention of @playtronica and a shop link","Your honest take, even if something didn't work for you"]],["What we will never ask for",["Money, prepayment or shipping costs","Card details or social media passwords","Bought followers or boosted views","Exclusivity: work with whoever you like"]]],
+id_h:"9 video ideas",id_p:"Take any of them, bend it to your style, or come up with your own. The best video is always the one that looks like you.",
+ideas:[["Battle","Plant vs me","You play a melody, the plant answers. Comments decide who played better."],["Vote","The most musical plant","Connect a cactus, basil and a monstera in turn. Let viewers pick the best voice."],["Pets","Cat plays the monstera","The cat brushes a leaf and the plant makes a sound. Pets and surprise sound go well together."],["Music","A track in 24 hours","Write a track with the plant as one of the instruments and show the whole way in one video."],["Reaction","Let mum touch it","Show Biotron to people who know nothing about it. Their first reaction is a ready hook."],["ASMR","Watering and listening","Watering, a touch on the leaf, quiet ambient. A slow video people watch to the end."],["Stream","The plant plays for chat","Viewers tell you when to touch the leaf. The plant becomes your co-host."],["Fruit","Fridge orchestra","Biotron hears more than plants: banana, cucumber, watermelon. Build an orchestra from your kitchen."],["Series","A week with a plant","A short clip every day: how the plant sounds in the morning, at night, after watering. A ready made series."]],
+wall:"Videos by other creators",wallP:"How it looks for people who already filmed. Each video shows its result, nothing polished.",
+r_h:"How we pay",r_p:"Biotron stays with you either way. We pay a fee for every video that follows the brief, fixed in the agreement before shipping. If a video goes further, we add a bonus.",
+ww_h:"Who we are",ww_p:"Playtronica is a team of musicians and engineers from Estonia. We make instruments that turn everything around into sound: fruit, skin, water, plants. And we love it when people do something with them we never thought of.",ww_l:["Our devices are sold by music stores across Europe, such as Thomann and Kirstein",'Website: <a href="https://playtronica.com" target="_blank" rel="noopener">playtronica.com</a>','Shop: <a href="https://shop.playtronica.com/products/biotron" target="_blank" rel="noopener">shop.playtronica.com</a>','Instagram: <a href="https://instagram.com/playtronica" target="_blank" rel="noopener">@playtronica</a>, DM us with questions','Biotron guide: <a href="https://help.playtronica.com/plant-sound" target="_blank" rel="noopener">help.playtronica.com</a>'],
+faq_h:"Questions people usually ask",faq:[["Does it cost anything?","No. At no point will we ask for money, not even for shipping. If someone asks you to pay on behalf of Playtronica, it's not us."],["Do I need to play music?","No. Biotron works with a browser synth, a touch on the leaf is enough. Musicians can connect their DAW."],["Who owns the videos?","You do. We only ask for the right to repost them with credit or post them as a collab."],["What if a video gets few views?","Biotron stays with you and we pay the fee for a video that follows the brief anyway. Only the bonus depends on reach."],["How many followers do I need?","There's no hard limit. We care more about content that is alive and yours."],["Why do you need my address and phone?","Only for the courier. We ask for them at the very end, once you've read the brief and decided to film."],["Can I change my mind?","Before we ship, yes, just write to us. After delivery we expect the three videos we agreed on."]],
+cta_h:"Try filming something that hasn't been done",cta_b:"Apply",proofB2:"ready video ideas are waiting in the filming guide. Take any of them or come up with your own."});
+Object.assign(X.ru,{id_h:"9 идей из видео, которые уже сняли",id_p:"Каждая идея взята из реального ролика другого автора. Нажми на карточку, чтобы посмотреть видео, его цифры и разбор.",watchV:"Смотреть видео",ideaL:"Идея",whyL:"Что сработало",howL:"Как повторить у себя",likes:"лайков",comments:"комментариев",saves:"сохранений",foAt:"подписчиков на момент публикации",close:"Закрыть",prevI:"Предыдущая идея",nextI:"Следующая идея",open:"Открыть видео",noLink:"Ссылка на видео появится после замены образцов",
+iw:["Нет вступления: палец на листе, нота, реакция. Сетап показан только на 8-й секунде.","Вопрос в конце «кто победил?» дал больше всего комментариев из всех видео.","Кот появился неожиданно, звук совпал с его движением. Видео пересылали друг другу.","Таймлапс работы и финальный трек целиком. Длинный формат, но досматривали до конца.","Реальная реакция человека, который не знал, что будет. Крючок в первую секунду.","Один кадр, мягкий свет, ни слова. Больше всего сохранений на просмотр.","Зрители управляли растением через чат, комментарии шли весь эфир.","Неожиданный предмет: арбуз звучит. Видео повторяли со своими фруктами.","Рубрика по дням: зрители возвращались за следующей серией."],
+ih:[["Начни сразу со звука, без приветствия","Сыграй короткую фразу, дай растению ответить","Спроси в конце, кто сыграл лучше"],["Возьми 3 разных растения","Одна и та же фраза на каждом","Попроси зрителей проголосовать в комментариях"],["Поставь растение туда, где обычно ходит питомец","Включи запись и жди, ничего не подстраивай","Оставь в кадре момент, когда звук совпал с движением"],["Сними процесс таймлапсом","Покажи, как звук растения ложится в трек","Заверши видео готовым треком целиком"],["Не объясняй заранее, что это","Попроси коснуться листа","Сними первую реакцию крупным планом"],["Один статичный кадр, свет из окна","Полей растение и касайся листа медленно","Никакой речи, только звук"],["Запусти эфир с растением в кадре","Зрители пишут в чат, когда касаться","Сохрани лучшие моменты для отдельного ролика"],["Собери 3–4 фрукта или овоща","Подключай их по очереди, сравни звук","Финал: все вместе как один оркестр"],["Одно растение, одно место съемки","Короткий клип каждый день в одно время","Подпиши день и что изменилось"]]});
+Object.assign(X.en,{id_h:"9 ideas from videos already filmed",id_p:"Each idea comes from a real video by another creator. Tap a card to see the video, its numbers and a breakdown.",watchV:"Watch video",ideaL:"Idea",whyL:"What worked",howL:"How to repeat it",likes:"likes",comments:"comments",saves:"saves",foAt:"followers when posted",close:"Close",prevI:"Previous idea",nextI:"Next idea",open:"Open video",noLink:"The video link appears once samples are replaced",
+iw:["No intro: finger on a leaf, note, reaction. The setup appears only at second 8.","The closing question \"who won?\" got the most comments of all videos.","The cat showed up unplanned and the sound matched its move. People shared it with friends.","A timelapse of the work and the full track at the end. Long, but people watched to the end.","A real reaction from someone who didn't know what would happen. Hook in second one.","One shot, soft light, no words. The most saves per view.","Viewers played the plant through chat, comments ran the whole stream.","An unexpected object: a watermelon makes sound. People repeated it with their own fruit.","A daily series: viewers came back for the next episode."],
+ih:[["Start with sound, no hello","Play a short phrase, let the plant answer","Ask at the end who played better"],["Take 3 different plants","Same phrase on each","Ask viewers to vote in comments"],["Put the plant where your pet usually walks","Record and wait, don't stage it","Keep the moment the sound matches the move"],["Film the process as a timelapse","Show how the plant sound fits the track","End with the finished track in full"],["Don't explain what it is","Ask them to touch the leaf","Film the first reaction close up"],["One static shot, window light","Water the plant and touch the leaf slowly","No talking, only sound"],["Go live with the plant in frame","Viewers say in chat when to touch","Save the best moments for a separate clip"],["Gather 3 or 4 fruits or vegetables","Connect them one by one, compare the sound","Finale: all together as one orchestra"],["One plant, one spot","A short clip every day at the same time","Caption the day and what changed"]]});
+Object.assign(X.ru,{id_h:"9 идей из видео, которые уже сняли",id_p:"Каждая идея взята из реального ролика с Biotron. Нажми на карточку, чтобы посмотреть видео, его цифры и разбор.",
+foAt:"подписчиков у автора",shares:"пересылок",ratio:"просмотров на подписчика",sampleData:"Данные из Instagram на 9 декабря 2026. Цифры меняются, актуальные смотри в самом посте.",watchV:"Смотреть видео",
+ideas:[["Без касания","Растение как терменвокс","Двигай руками рядом с листьями, не касаясь. Biotron ловит изменения, и мелодия меняется вслед за движением."],["Визуал","Цветок, который звучит и светится","Добавь к звуку графику, которая реагирует на сигнал растения. Например, в TouchDesigner."],["Модуляр","Растение в модульном сетапе","Подключи Biotron к своему Eurorack или синту, и растение станет еще одним источником нот."],["Повод","Цветы к празднику","Привяжи видео к дате: розы на День святого Валентина, елка на Новый год, цветы на 8 марта."],["Люди","Подойди ближе","Покажи, как растение отвечает человеку, который к нему подходит. Работает как маленькая интерактивная инсталляция."],["Эмбиент","Эмбиент на одном растении","Одно растение, один синт, спокойный звук. Медленное видео, которое досматривают до конца."],["Лупы","Растение и тейп-лупы","Пропусти ноты растения через лупер или кассету и собери из них текстуру."],["Свет","Растение и свет","Растение играет ноты, а датчик света на отдельном канале ведет фоновый дрон. Закрывай датчик рукой, и звук меняется."],["Объясни","Скрытые сигналы растений","Покажи в кадре руки у листьев и коротко объясни в подписи, что происходит. Людям интересно, как это работает."]],
+iw:["Короткий ролик и понятное сравнение с терменвоксом в подписи. Просмотров больше, чем подписчиков у автора.","Звук плюс визуал по 3D-скану того же цветка. Ролик репостнул официальный аккаунт TouchDesigner, просмотров почти в 40 раз больше аудитории автора.","Biotron вписан в привычный для аудитории автора Eurorack-сетап: знакомые модули и новый источник сигнала. Просмотров больше, чем подписчиков.","Привязка к празднику: розы на День святого Валентина реагируют на движение рук без касания.","Акцент на взаимодействии человека и растения. Охват ниже аудитории автора: подача больше про идею, чем про звук.","Спокойный эмбиент на одном растении, в подписи название растения и нишевые хэштеги #ambient и #plantmusic.","Знакомая аудитории эстетика синтов и тейп-лупов плюс новый элемент. Вышел месяц назад, цифры еще растут.","Два канала сразу: растение играет ноты, свет ведет дрон. Аккаунт на 2 тыс. подписчиков, а просмотров в 3 раза больше.","Объяснение в подписи, как работает Biotron, и руки у листьев в кадре. За первую неделю почти столько просмотров, сколько подписчиков."],
+ih:[["Подключи растение и выбери мягкий синт с длинным звуком","Двигай руками рядом с листьями, не касаясь","Начни ролик сразу со звука, без приветствия"],["Подай MIDI с Biotron в TouchDesigner или другую программу визуала","Свяжи ноты растения с цветом, формой или движением","Сними экран и растение в одном кадре"],["Выведи MIDI с Biotron в свой сетап","Пусть растение играет одну партию, остальное делай сам","Покажи крупно растение и модули"],["Выбери повод и растение под него","Сними 20–40 секунд: руки, растение, звук","Публикуй за день-два до даты"],["Поставь растение туда, где к нему подходят люди","Сними, как звук меняется, когда человек приближается","Покажи и реакцию, и само растение"],["Одно растение, один статичный кадр","Спокойный пэд или пиано","Назови растение в подписи"],["Запиши фразу растения в лупер или на кассету","Наслаивай несколько проходов","Покажи и растение, и лупер в кадре"],["Растение на одном MIDI-канале, датчик света на другом","Датчик света отправь на дрон или пэд","Закрывай датчик рукой в кадре"],["Сними руки рядом с листьями крупным планом","В подписи 2–3 предложения о том, как это работает","Отметь @playtronica и добавь #biotron"]]});
+Object.assign(X.en,{id_h:"9 ideas from videos already filmed",id_p:"Each idea comes from a real Biotron video. Tap a card to see the video, its numbers and a breakdown.",
+foAt:"followers",shares:"shares",ratio:"views per follower",sampleData:"Instagram data as of 9 December 2026. Numbers change, see the post for current ones.",watchV:"Watch video",
+ideas:[["No touch","A plant theremin","Move your hands near the leaves without touching. Biotron picks up the change and the melody follows your movement."],["Visuals","A flower that sounds and glows","Add visuals that react to the plant signal, for example in TouchDesigner."],["Modular","A plant in a modular rig","Patch Biotron into your Eurorack or synth and the plant becomes one more source of notes."],["Occasion","Flowers for the day","Tie the video to a date: roses for Valentine's Day, a tree for New Year, flowers for spring."],["People","Come closer","Show how the plant answers someone who walks up to it. Works like a small interactive installation."],["Ambient","Ambient from one plant","One plant, one synth, a calm sound. A slow video people watch to the end."],["Loops","Plant and tape loops","Run the plant notes through a looper or tape and build a texture."],["Light","Plant and light","The plant plays notes while the light sensor on its own channel drives a drone. Cover the sensor and the sound shifts."],["Explain","Hidden plant signals","Show hands near the leaves and explain in the caption what is going on. People want to know how it works."]],
+iw:["A short clip and a clear theremin comparison in the caption. More views than the author has followers.","Sound plus visuals built from a 3D scan of the same flower. Reposted by the official TouchDesigner account, almost 40 times more views than followers.","Biotron fits the Eurorack rig the audience already knows: familiar modules, new signal. More views than followers.","Tied to a holiday: Valentine's roses react to hand movement without touch.","Focus on people interacting with the plant. Reach below the author's audience: more about the idea than the sound.","Calm ambient from one plant, the plant named in the caption and niche tags #ambient and #plantmusic.","A synth and tape loop look the audience knows plus a new element. Posted a month ago, numbers still growing.","Two channels at once: the plant plays notes, light drives a drone. An account with 2K followers got 3 times more views.","The caption explains how Biotron works, hands near leaves in frame. Almost as many views as followers in the first week."],
+ih:[["Connect the plant and pick a soft synth with a long sound","Move your hands near the leaves without touching","Start with the sound, no hello"],["Send Biotron MIDI into TouchDesigner or another visual tool","Map plant notes to colour, shape or motion","Film the screen and the plant in one shot"],["Route Biotron MIDI into your rig","Let the plant play one part, you do the rest","Show the plant and modules close up"],["Pick an occasion and a plant for it","Film 20 to 40 seconds: hands, plant, sound","Post a day or two before the date"],["Put the plant where people walk up to it","Film how the sound changes as someone gets closer","Show both the reaction and the plant"],["One plant, one static shot","A calm pad or piano","Name the plant in the caption"],["Record a plant phrase into a looper or tape","Layer several passes","Show both the plant and the looper"],["Plant on one MIDI channel, light sensor on another","Send the light sensor to a drone or pad","Cover the sensor with your hand on camera"],["Film hands near the leaves close up","Two or three sentences in the caption on how it works","Tag @playtronica and add #biotron"]]});
+const PL=["Instagram","TikTok","YouTube","Twitch","VK","Telegram","Facebook","X","Threads","Other"];
+Object.assign(T.en,X.en);Object.assign(T.ru,X.ru);
+const S={lang:"ru",view:"auth",mode:"reg",step:0,max:0,err:"",u:{name:"",email:"",pass:"",plat:"Instagram",handle:""},f:{},ag:[0,0,0],signed:false,links:["","",""],sent:[0,0,0],soc:[{p:"Instagram",u:"",f:""}]};
+try{const l=localStorage.getItem("bt_lang");if(l)S.lang=l}catch(e){}
+const t=k=>T[S.lang][k];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=document.getElementById("root");
+const loc=()=>S.lang==="ru"?"ru-RU":"en-US";
+const fmt=n=>new Intl.NumberFormat(loc(),{notation:"compact",maximumFractionDigits:1}).format(n);
+const thrL=()=>THR.toLocaleString(loc());
+const er=c=>new Intl.NumberFormat(loc(),{maximumFractionDigits:1}).format((c.l+c.c+c.s)/c.v*100)+"%";
+const BG=["#0b4a2a","#3b2a5a","#123d2c","#5a2a1e","#1d3b5a","#2f4a0b","#0b3a4a","#4a1d3b","#2a3a12"];
+const thumbC=i=>{const r=-20+i*9,sc=.9+(i%3)*.12;return `<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="${BG[i]}"/><circle cx="${20+i*7}" cy="30" r="${14+i%4*4}" fill="#fff" opacity=".07"/><g transform="translate(45 120) scale(${sc}) rotate(${r/3})"><path d="M0 0 C-4 -30 2 -50 12 -70" stroke="#5fbf6f" stroke-width="3" fill="none"/><path d="M12 -70 C0 -88 24 -100 34 -90 C30 -76 22 -70 12 -70Z" fill="#45d07a"/><path d="M2 -32 C-18 -40 -26 -60 -10 -60 C-2 -52 2 -42 2 -32Z" fill="#2fa65a"/><path d="M6 -50 C20 -58 30 -50 28 -44 C20 -42 12 -44 6 -50Z" fill="#3cc26a"/></g><path d="M28 118 H62 L58 142 H32Z" fill="#e8734a"/><rect x="60" y="128" width="22" height="13" rx="4" fill="#f4f6f4"/><circle cx="76" cy="132" r="2" fill="#d4ff3a"/><path d="M8 ${70+i*3} q5 -9 10 0 t10 0 t10 0" stroke="#d4ff3a" stroke-width="2" fill="none"/><circle cx="45" cy="80" r="11" fill="#fff" opacity=".85"/><path d="M42 75 L51 80 L42 85Z" fill="${BG[i]}"/></svg>`};
+function landing(){return `<section class="gut" style="padding-block:clamp(36px,5vw,64px) 24px"><h2 style="max-width:22ch">${t("dl_h")}</h2><p class="sub">${t("dl_p")}</p>
+<div class="deal">${t("deal").map((d,i)=>`<div class="dcol${i===2?" never":""}"><h3>${d[0]}</h3><ul class="ls${i===2?" no":""}">${d[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>
+<section class="gut" style="padding-block:24px 48px">${ideas()}</section>
+<section class="gut" style="padding-block:8px 48px">${reward()}</section>
+<section class="gut" style="padding-block:8px 48px"><div class="whoweare"><div><h2>${t("ww_h")}</h2><p class="sub">${t("ww_p")}</p></div><ul class="ls" style="align-content:center">${t("ww_l").map(x=>`<li><span>${x}</span></li>`).join("")}</ul></div></section>
+<section class="gut" style="padding-block:8px 24px"><h2 style="margin-bottom:12px">${t("faq_h")}</h2>${t("faq").map(q=>`<details class="faq"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</section>
+<section class="gut cta"><h2 style="max-width:20ch">${t("cta_h")}</h2><button class="btn" data-a="toform">${t("cta_b")}</button></section>`}
+const plant=(sm)=>`<svg viewBox="0 0 460 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<ellipse cx="160" cy="318" rx="120" ry="12" fill="#000" opacity=".18"/>
+<path d="M150 210 C140 150 150 110 175 70" stroke="#5fbf6f" stroke-width="6" fill="none"/>
+<path d="M160 205 C190 160 220 140 260 130" stroke="#5fbf6f" stroke-width="5" fill="none"/>
+<path d="M150 200 C120 170 90 160 55 160" stroke="#5fbf6f" stroke-width="5" fill="none"/>
+<g class="lf" data-n="0"><path d="M175 70 C140 30 190 5 230 20 C215 55 200 70 175 70Z" fill="#2fa65a"/><path d="M175 70 C195 45 210 30 230 20" stroke="#1d7a3f" stroke-width="2" fill="none"/></g>
+<g class="lf" data-n="1"><path d="M260 130 C285 90 340 95 350 120 C320 145 290 145 260 130Z" fill="#3cc26a"/><path d="M260 130 C295 120 320 118 350 120" stroke="#1d7a3f" stroke-width="2" fill="none"/></g>
+<g class="lf" data-n="2"><path d="M55 160 C30 125 60 95 100 110 C95 140 80 158 55 160Z" fill="#27924f"/></g>
+<g class="lf" data-n="3"><path d="M165 150 C120 120 125 75 160 80 C175 105 175 130 165 150Z" fill="#45d07a"/></g>
+<path d="M95 220 H225 L210 312 H110Z" fill="#e8734a"/><rect x="88" y="210" width="144" height="18" rx="4" fill="#f08a62"/>
+<path d="M110 228 H210 L208 240 H112Z" fill="#000" opacity=".12"/>
+<path d="M330 122 C360 170 330 230 352 262" stroke="#111" stroke-width="3" fill="none"/>
+<path d="M330 118 C300 175 312 230 340 262" stroke="#b33" stroke-width="3" fill="none"/>
+<circle cx="330" cy="120" r="7" fill="#e9e9e9" stroke="#333" stroke-width="2"/>
+<rect x="300" y="250" width="110" height="62" rx="16" fill="#f4f6f4"/><rect x="300" y="282" width="110" height="30" rx="14" fill="#dfe4df"/>
+<circle cx="380" cy="268" r="6" fill="#d4ff3a"/><text x="318" y="273" font-family="Unbounded" font-size="11" fill="#2b2b2b">biotron</text>
+<path class="wave" d="M410 270 C420 240 430 230 440 250 S455 200 460 190" stroke="#d4ff3a" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+${sm?"":`<g fill="#d4ff3a"><circle cx="420" cy="150" r="7"/><rect x="425" y="110" width="3" height="40"/><circle cx="445" cy="120" r="6"/><rect x="449" y="85" width="3" height="35"/><rect x="425" y="108" width="27" height="5" transform="rotate(-10 425 108)"/></g>`}
+</svg>`;
+function top(){return `<header class="top gut"><div class="logo"><i></i>${t("brand")}<a class="by" href="https://playtronica.com" target="_blank" rel="noopener">by Playtronica</a></div><div class="tr">${S.view==="app"?`<span class="chip">${esc(S.u.email)}</span><button class="lnk" data-a="out">${t("out")}</button>`:""}<div class="seg">${["en","ru"].map(l=>`<button data-lang="${l}" aria-pressed="${S.lang===l}">${l.toUpperCase()}</button>`).join("")}</div></div></header>`}
+function auth(){const reg=S.mode==="reg",u=S.u;
+return `<section class="hero gut"><div><h1>${t("a_h")}</h1><p class="lead">${t("a_lead")}</p><div class="fig" id="pfig">${plant()}</div><p style="color:#cfe9d6;font-size:14px;margin-top:6px">♪ ${t("tapHint")}</p>
+<div class="path">${t("path").map((p,i)=>`<div><b>${i+1}</b>${p}</div>`).join("")}</div></div>
+<div class="card"><form id="af" class="stack" novalidate><h2 style="font-size:26px">${reg?t("reg"):t("login")}</h2>
+${reg?`<label>${t("name")}<input id="u_name" value="${esc(u.name)}" autocomplete="name"></label>`:""}
+<label>${t("email")}<input id="u_email" type="email" value="${esc(u.email)}" autocomplete="email"></label>
+${reg?"":`<p class="note" style="font-size:14px">${t("magic")}</p>`}
+${reg?`<div class="row"><label>${t("plat")}<select id="u_plat">${["Instagram","TikTok","YouTube","Twitch","VK","Telegram"].map(p=>`<option${u.plat===p?" selected":""}>${p}</option>`).join("")}</select></label>
+<label>${t("handle")}<input id="u_handle" value="${esc(u.handle)}"></label></div>`:""}
+${S.err?`<p class="err">${S.err}</p>`:""}<button class="btn" type="submit">${reg?t("create"):t("login")}</button>
+<button class="lnk" type="button" data-a="mode">${reg?t("have"):t("noacc")}</button><p style="font-size:14px;font-weight:600">${t("noPay")}</p><p class="note">${t("proto")}</p></form></div></section>${landing()}`}
+function brief(){return `<div><h1>${t("b_h")}</h1><p class="lead">${t("b_lead")}</p></div>
+<div class="tile" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px"><span class="big" style="font-size:clamp(40px,5vw,56px)">9</span><p style="font-size:17px">${t("proofB2")}</p></div>
+<div class="g3">${t("goals").map((g,i)=>`<div class="tile"><span class="n">0${i+1}</span><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join("")}</div>
+<div><h2>${t("three")}</h2><p class="note" style="margin:8px 0 12px;font-size:15px">${t("when")}</p><div class="vids">${t("vids").map((v,i)=>`<div class="vid"><span class="num">${i+1}</span><div><h3>${v[0]}</h3><p style="color:var(--muted)">${v[2]}</p></div><span class="dur">${v[1]}</span></div>`).join("")}</div></div>
+<div class="two"><div class="card"><h3 style="margin-bottom:12px">${t("must")}</h3><ul class="ls">${t("mustL").map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="card"><h3 style="margin-bottom:12px">${t("avoid")}</h3><ul class="ls no">${t("avoidL").map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+${reward()}`}
+function reward(){return `<div class="reward"><div style="grid-column:1/-1"><h3>${t("r_h")}</h3><p>${t("r_p")}</p><div class="tiers">${t("tiers").map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div><p style="font-size:14px">${t("r_s")}</p></div></div>`}
+function device(){return `<div><h1>${t("d_h")}</h1><p class="lead">${t("d_lead")}</p></div>
+<div class="two"><div class="fig devfig">${plant(1)}</div><div class="stack"><h2 style="font-size:24px">${t("setup")}</h2><ol class="steps">${t("setupL").map(x=>`<li><p>${x}</p></li>`).join("")}</ol></div></div>
+<div class="g3"><div class="tile"><h3>${t("box")}</h3><ul class="ls">${t("boxL").map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="tile"><h3>${t("daw")}</h3><p>${t("dawP")}</p></div><div class="tile"><h3>${t("fix")}</h3><ul class="ls">${t("fixL").map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`}
+function film(){return `<div><h1>${t("f_h")}</h1><p class="lead">${t("f_lead")}</p></div>
+<div class="g3">${t("tipG").map(g=>`<div class="tile"><h3>${g[0]}</h3><ul class="ls">${g[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+<div>${ideas()}</div>`}
+function ideas(){return `<h2>${t("id_h")}</h2><p class="sub">${t("id_p")}</p><div class="ideas">${t("ideas").map((d,i)=>{const c=C[i];return `<button type="button" class="icard" data-idea="${i}"><span class="ith">${thumbC(i)}<span class="pl">${c.p}</span><span class="vw">▶ ${fmt(c.v)}</span></span><span class="ibody"><span class="itag">${d[0]}</span><h3>${d[1]}</h3><span class="ides">${d[2]}</span><span class="iby">${c.h} · ${t("watchV")} →</span></span></button>`}).join("")}</div><p class="note" style="margin-top:8px">${t("sampleData")}</p>`}
+const MD=document.createElement("div");document.body.appendChild(MD);let OPEN=-1;
+function modal(){if(OPEN<0){MD.innerHTML="";document.body.style.overflow="";return}const i=OPEN,c=C[i],d=t("ideas")[i],N=C.length;document.body.style.overflow="hidden";
+const rt=c.v/c.fo,m=[[fmt(c.v),t("views")],[fmt(c.l),t("likes")],[fmt(c.c),t("comments")],[fmt(c.s),t("shares")],[er(c),t("er")],[new Intl.NumberFormat(loc(),{maximumFractionDigits:rt<10?1:0}).format(rt)+"×",t("ratio")]];
+MD.innerHTML=`<div class="ov" data-x="1"><div class="md" role="dialog" aria-modal="true" aria-label="${esc(d[1])}"><button class="mx" data-x="1" aria-label="${t("close")}">×</button>
+<div class="mvid">${EMBED?`<iframe class="emb" src="https://www.instagram.com/p/${c.id}/embed/" title="${esc(c.h)}" loading="lazy" allowtransparency="true" allow="encrypted-media; fullscreen"></iframe>`:`<a class="vt" href="${c.u}" target="_blank" rel="noopener">${thumbC(i)}<span class="pl">${c.p}</span><span class="vw">▶ ${fmt(c.v)}</span></a>`}
+${c.u?`<a class="btn" style="text-align:center;text-decoration:none" href="${c.u}" target="_blank" rel="noopener">${t("open")}</a>`:`<p class="note">${t("noLink")}</p>`}</div>
+<div class="stack" style="align-content:start"><div><span class="itag">${t("ideaL")} · ${d[0]}</span><h2 style="font-size:clamp(24px,3vw,32px);margin-top:10px">${d[1]}</h2><p class="why" style="margin-top:6px"><a href="https://www.instagram.com/${c.h.slice(1)}/" target="_blank" rel="noopener">${c.h}</a> · ${fmt(c.fo)} ${t("foAt")} · ${c.dt.split("-").reverse().join(".")}</p></div>
+<div class="mgrid">${m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+<div><h3>${t("whyL")}</h3><p style="margin-top:6px">${t("iw")[i]}</p></div>
+<div><h3 style="margin-bottom:8px">${t("howL")}</h3><ol class="steps">${t("ih")[i].map(x=>`<li><p>${x}</p></li>`).join("")}</ol></div>
+<div class="mnav"><button class="btn ghost" data-mv="-1" aria-label="${t("prevI")}">←</button><span class="note">${i+1} / ${N}</span><button class="btn ghost" data-mv="1" aria-label="${t("nextI")}">→</button></div>
+<p class="note">${t("sampleData")}</p></div></div></div>`;const x=MD.querySelector(".mx");if(x)x.focus({preventScroll:true})}
+MD.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]");if(mv){OPEN=(OPEN+ +mv.dataset.mv+C.length)%C.length;modal();return}const x=e.target.closest("[data-x]");if(x&&(e.target===x||x.classList.contains("mx"))){OPEN=-1;modal()}});
+document.addEventListener("keydown",e=>{if(OPEN<0)return;if(e.key==="Escape"){OPEN=-1;modal()}if(e.key==="ArrowRight"){OPEN=(OPEN+1)%C.length;modal()}if(e.key==="ArrowLeft"){OPEN=(OPEN-1+C.length)%C.length;modal()}});
+let AC=null;const NT=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99];
+function play(n,el){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const f=NT[(n*2+Math.floor(Math.random()*3))%NT.length],o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter(),now=AC.currentTime;o.type="triangle";o.frequency.value=f;lp.type="lowpass";lp.frequency.value=1800;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.25,now+.02);g.gain.exponentialRampToValueAtTime(.001,now+1.6);o.connect(lp).connect(g).connect(AC.destination);o.start(now);o.stop(now+1.7)}catch(x){}
+el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),180);const fig=document.getElementById("pfig");if(fig){const b=document.createElement("span"),r=el.getBoundingClientRect(),fr=fig.getBoundingClientRect();b.className="bub";b.textContent="♪";b.style.left=(r.left-fr.left+r.width/2-8)+"px";b.style.top=(r.top-fr.top)+"px";fig.appendChild(b);setTimeout(()=>b.remove(),1300)}}
+const fld=(id,lab,type="text",req=1)=>`<label>${lab}${req?" *":""}<input id="f_${id}" type="${type}" value="${esc(S.f[id])}"${req?" required":""}></label>`;
+const REQ=["full","phone","country","city","zip","street","house","d1","d2","d3"];
+function socBlock(){const tot=S.soc.reduce((a,s)=>a+(+s.f||0),0);
+return `<div class="card stack"><div><h3>${t("socH")}</h3><p class="note" style="margin-top:4px;font-size:14px">${t("socP")}</p></div>
+${S.soc.map((s,i)=>`<div class="socrow"><label>${t("platL")}<select id="s_p_${i}">${PL.map(p=>`<option${s.p===p?" selected":""}>${p}</option>`).join("")}</select></label><label>${t("link")}${i?"":" *"}<input id="s_u_${i}" type="url" value="${esc(s.u)}" placeholder="https://"></label><label>${t("fol")}${i?"":" *"}<input id="s_f_${i}" type="number" min="0" value="${esc(s.f)}"></label>${S.soc.length>1?`<button type="button" class="rm" data-rm="${i}" aria-label="${t("rmSoc")}">×</button>`:"<span></span>"}</div>`).join("")}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">${S.soc.length<10?`<button type="button" class="btn ghost addsoc" data-a="addsoc">${t("addSoc")}</button>`:"<span></span>"}<span class="note" style="font-size:15px" id="tot">${t("totAud")}: <b style="color:var(--ink)">${tot?fmt(tot):"0"}</b> · ${S.soc.length} ${t("chN")}</span></div></div>`}
+function agree(){if(S.signed)return `<div><h1>${t("g_h")}</h1></div><div class="card"><h3>✓ ${t("trk")[0][0]}</h3><p class="note" style="margin-top:6px">${esc(S.f.full)}, ${esc(S.f.street)} ${esc(S.f.house)}, ${esc(S.f.zip)} ${esc(S.f.city)}, ${esc(S.f.country)}</p></div>`;
+return `<div><h1>${t("g_h")}</h1><p class="lead">${t("g_lead")}</p></div><form id="gf" class="stack" novalidate>
+<div class="card stack"><h3>${t("ship")}</h3><div class="row">${fld("full",t("full"))}${fld("phone",t("phone"),"tel")}</div><div class="row">${fld("country",t("country"))}${fld("city",t("city"))}${fld("zip",t("zip"))}</div><div class="row">${fld("street",t("street"))}${fld("house",t("house"))}${fld("apt",t("apt"),"text",0)}</div></div>
+${socBlock()}
+<div class="card stack"><h3>${t("plan")}</h3><div class="row">${[1,2,3].map(n=>fld("d"+n,t("v")+" "+n,"date")).join("")}</div></div>
+<div class="card stack">${t("ag").map((a,i)=>`<label class="ck"><input type="checkbox" data-ag="${i}"${S.ag[i]?" checked":""}>${a}</label>`).join("")}</div>
+${S.err?`<p class="err">${S.err}</p>`:""}<div><button class="btn" type="submit">${t("sign")}</button></div></form>`}
+function videos(){if(!S.signed)return `<div><h1>${t("y_h")}</h1><p class="lead">${t("locked")}</p></div>`;
+const n=S.sent.filter(Boolean).length,tr=t("trk");tr[3]=[tr[3][0],S.lang==="ru"?`${n} из 3 на проверке`:`${n} of 3 in review`];
+return `<div><h1>${t("y_h")}</h1><p class="lead">${t("y_lead")}</p></div>
+<div class="track">${tr.map((x,i)=>`<div class="${i<2||(i===3&&n)?"ok":""}"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>
+<div class="vids">${t("vids").map((v,i)=>`<div class="vid"><span class="num">${i+1}</span><div class="stack" style="gap:8px"><h3>${v[0]} <span class="badge${S.sent[i]?" rev":""}">${S.sent[i]?t("rev"):t("pend")}</span></h3>
+<form class="slot" data-slot="${i}"><label>${t("paste")}<input id="l_${i}" type="url" value="${esc(S.links[i])}" placeholder="https://"${S.sent[i]?" disabled":""}></label>${S.sent[i]?"":`<button class="btn ghost" type="submit">${t("send")}</button>`}</form></div><span class="dur">${v[1]}</span></div>`).join("")}</div>${reward()}`}
+function app(){const V=[brief,device,film,agree,videos],st=t("steps");
+return `<div class="app gut"><nav class="rail"><div class="hi">${t("hi").replace("{n}",esc(S.u.name||S.u.email.split("@")[0]))}</div>
+${st.map((s,i)=>`<button class="st${i===S.step?" on":""}${i<S.max||(i===3&&S.signed)?" done":""}" data-step="${i}"${i>S.max?" disabled":""}><span>${i<S.max||(i===3&&S.signed)?"✓":i+1}</span>${s}</button>`).join("")}
+<div class="prog"><i style="width:${(S.max/4)*100}%"></i></div></nav>
+<main class="main">${V[S.step]()}<div class="nav"><button class="btn ghost" data-a="back"${S.step===0?" hidden":""}>${t("back")}</button>${S.step<3?`<button class="btn" data-a="next">${t("next")}</button>`:S.step===3&&S.signed?`<button class="btn" data-a="next">${t("next")}</button>`:""}</div><p class="note">${t("proto")}</p></main></div>`}
+function render(){document.documentElement.lang=S.lang;R.innerHTML=top()+(S.view==="auth"?auth():app());if(OPEN>=0)modal()}
+R.addEventListener("click",e=>{const lf=e.target.closest(".lf");if(lf){play(+lf.dataset.n,lf);return}const ic=e.target.closest("[data-idea]");if(ic){OPEN=+ic.dataset.idea;modal();return}const b=e.target.closest("button");if(!b)return;
+if(b.dataset.lang){S.lang=b.dataset.lang;try{localStorage.setItem("bt_lang",S.lang)}catch(x){}render();return}
+if(b.dataset.step){S.step=+b.dataset.step;S.err="";render();scrollTo(0,0);return}
+if(b.dataset.rm){S.soc.splice(+b.dataset.rm,1);render();return}
+if(b.dataset.car){const s=document.getElementById("car");if(s)s.scrollBy({left:+b.dataset.car*s.clientWidth*.8,behavior:"smooth"});return}
+const a=b.dataset.a;if(a==="toform"){const f=document.getElementById("af");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const i=f.querySelector("input");if(i)i.focus({preventScroll:true})},500)}return}
+if(a==="addsoc"){const used=S.soc.map(s=>s.p);S.soc.push({p:PL.find(p=>!used.includes(p))||"Other",u:"",f:""});render();const n=document.getElementById("s_u_"+(S.soc.length-1));if(n)n.focus();return}
+if(a==="mode"){S.mode=S.mode==="reg"?"in":"reg";S.err="";render()}
+if(a==="out"){S.view="auth";S.mode="in";render()}
+if(a==="next"){S.step++;S.max=Math.max(S.max,S.step);render();scrollTo(0,0)}
+if(a==="back"){S.step--;render();scrollTo(0,0)}});
+R.addEventListener("input",e=>{const el=e.target,id=el.id||"";
+if(id.startsWith("u_"))S.u[id.slice(2)]=el.value;else if(id.startsWith("f_"))S.f[id.slice(2)]=el.value;else if(id.startsWith("l_"))S.links[+id.slice(2)]=el.value;else if(id.startsWith("s_")){const[,k,i]=id.split("_");S.soc[+i][k]=el.value;if(k==="f"){const tot=S.soc.reduce((a,s)=>a+(+s.f||0),0),o=document.getElementById("tot");if(o)o.innerHTML=`${t("totAud")}: <b style="color:var(--ink)">${tot?fmt(tot):"0"}</b> · ${S.soc.length} ${t("chN")}`}}
+if(el.dataset.ag)S.ag[+el.dataset.ag]=el.checked?1:0});
+R.addEventListener("change",e=>{const el=e.target;if(el.dataset.ag)S.ag[+el.dataset.ag]=el.checked?1:0;if(el.id==="u_plat")S.u.plat=el.value;if(el.id.startsWith("s_p_"))S.soc[+el.id.slice(4)].p=el.value});
+R.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+if(f.id==="af"){const u=S.u,ok=u.email.includes("@")&&(S.mode==="in"||(u.name&&u.handle));if(!ok){S.err=t("fill");render();return}
+S.err="";S.view="app";S.step=0;if(!S.f.full)S.f.full=u.name;if(!S.soc[0].u){S.soc[0].p=PL.includes(u.plat)?u.plat:"Other";S.soc[0].u=u.handle||""}render();scrollTo(0,0)}
+if(f.id==="gf"){if(REQ.some(k=>!String(S.f[k]||"").trim())||!S.soc[0].u.trim()||!String(S.soc[0].f).trim()||S.ag.some(x=>!x)){S.err=t("needAll");render();return}
+S.err="";S.signed=true;S.max=4;S.step=4;render();scrollTo(0,0)}
+if(f.dataset.slot){const i=+f.dataset.slot;if(/^https?:\/\/\S+\.\S+/.test(S.links[i])){S.sent[i]=1;render()}}});
+R.addEventListener("keydown",e=>{if(e.target.id==="car"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();e.target.scrollBy({left:(e.key==="ArrowRight"?1:-1)*e.target.clientWidth*.8,behavior:"smooth"})}});
+render();
+}
+</script>
+</body>
+</html>
