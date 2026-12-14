@@ -33,7 +33,8 @@ index.html                    сайт целиком: разметка, сти�
 docs/
   concept.md                  посыл, принципы, как не выглядеть скамом
   creator-perspective.md      что хочет видеть блогер
-  case-research.md            реальные ролики с Biotron и их метрики
+  case-research.md            реальные ролики с Biotron и их метрики (9 дек.)
+  instagram-video-analysis.md анализ всех роликов с Biotron в Instagram, топ и выводы (14 дек.)
   video-ideas.md              9 идей для видео с разбором
   roadmap.md                  что дальше, открытые вопросы
 CHANGELOG.md                  история изменений
